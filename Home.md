@@ -1,14 +1,14 @@
-# Work with HDD
+# Work with hard disk
 ## LVM
 ### create LV partition at free space
 lvcreate -n LV_NAME -l 100 %FREE VG_NAME
 
 mkfs.ext4 /dev/mapper/LV_NAME
-### Уменьшение lv, создание нового
+### reduce lv
 umount /opt
 
 lvreduce -L 1G -r /dev/mapper/39--VS--ISMGDAPP01--vg-opt
-
+### create lv
 lvcreate -n app -l 100%FREE 39-VS-ISMGDAPP01-vg
 
 mkfs -t ext4 /dev/39-VS-ISMGDAPP01-vg/app
@@ -16,7 +16,7 @@ mkfs -t ext4 /dev/39-VS-ISMGDAPP01-vg/app
 vim /etc/fstab
 
 mount -a
-### rename VolumeGroup LVM
+### rename VolumeGroup
 vgrename actualName NewName
 
 Edit /etc/fstab and change all the entries with the new name If root LVM changed then:
@@ -24,11 +24,11 @@ Edit /etc/fstab and change all the entries with the new name If root LVM changed
 Edit /etc/initramfs-tools/conf.d/resume and replace the old name with the new one
 
 Edit /boot/grub/grub.cfg and replace the old name with the new one
-### Rebuild an initramfs:
+### rebuild an initramfs
 update-initramfs -u -k all
 
 Reboot
-### In memory:
+### In memory
 https://www.thegeekdiary.com/centos-rhel-7-how-to-rename-the-volume-group-for-root-and-swap/
 view
 
@@ -72,9 +72,6 @@ parted /dev/sda2 resizepart 5 100%
 
 pvresize /dev/sda5
 
-expand LVM PV
-
-pvresize /dev/sdX
 ## GPT
 gdisk /dev/sdX
 
