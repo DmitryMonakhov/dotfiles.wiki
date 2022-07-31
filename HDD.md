@@ -27,7 +27,7 @@ for i in $files; do sed -i "s/CHANGE--HOSTNAME/$new_lv_name/g"; done
 update-initramfs -u -k all
 reboot
 ```
-### In memory
+### useful links
 https://www.thegeekdiary.com/centos-rhel-7-how-to-rename-the-volume-group-for-root-and-swap/
 https://habr.com/ru/company/cloud_mts/blog/679176/
 ```
