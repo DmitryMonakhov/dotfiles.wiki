@@ -10,6 +10,7 @@ resize2fs /dev/mapper/LV_NAME
 ```
 umount /opt
 lvreduce -L 1G -r /dev/mapper/X--vg-opt
+resize2fs /dev/mapper/LV_NAME
 ```
 ### rename VG
 ```
