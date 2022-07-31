@@ -24,6 +24,7 @@ reboot
 ```
 ### In memory
 https://www.thegeekdiary.com/centos-rhel-7-how-to-rename-the-volume-group-for-root-and-swap/
+https://habr.com/ru/company/cloud_mts/blog/679176/
 ```
 lsblk -o NAME,FSTYPE,LABEL,MOUNTPOINT,SIZE
 ```
