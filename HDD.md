@@ -34,7 +34,7 @@ https://habr.com/ru/company/cloud_mts/blog/679176/
 lsblk -o NAME,FSTYPE,LABEL,MOUNTPOINT,SIZE
 ```
 ## 2. MBR
-#### add new hdd without rebooting
+### add new hdd without rebooting
 ```
 ls /sys/class/scsi_host
 echo "- - -" > /sys/class/scsi_host/host0/scan
@@ -45,7 +45,7 @@ n -> p -> 1
 t -> 8e -> w
 vgextend VG_NAME /dev/sdX1
 ```
-#### expand curent hdd without rebooting
+### expand curent hdd without rebooting
 ```
 ls -l /sys/class/scsi_device/
 echo 1 > /sys/class/scsi_device/0\:0\:0\:0/device/rescan
