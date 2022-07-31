@@ -16,6 +16,7 @@ vgrename actualName NewName
 Edit sed -i /etc/fstab and change all the entries with the new name If root LVM changed then:
 Edit sed -i /etc/initramfs-tools/conf.d/resume and replace the old name with the new one
 Edit sed -i /boot/grub/grub.cfg and replace the old name with the new one
+```
 ### rebuild an initramfs
 ```
 update-initramfs -u -k all
