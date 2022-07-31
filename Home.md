@@ -1,5 +1,5 @@
 # Work with hard disk
-## LVM
+## 1. LVM
 ### create LV
 ```
 lvcreate -n LV_NAME -l 100 %FREE VG_NAME
@@ -27,7 +27,7 @@ https://www.thegeekdiary.com/centos-rhel-7-how-to-rename-the-volume-group-for-ro
 ```
 lsblk -o NAME,FSTYPE,LABEL,MOUNTPOINT,SIZE
 ```
-## MBR
+## 2. MBR
 #### add new hdd without rebooting
 ```
 ls /sys/class/scsi_host
@@ -51,13 +51,14 @@ parted /dev/sda2 resizepart 2 100%
 parted /dev/sda2 resizepart 5 100%
 pvresize /dev/sda5
 ```
-## GPT
+## 3. GPT
+```
 gdisk /dev/sdX
-
 i -> save "Partition GUID code (Linux LVM)" and "Partition unique GUID"
-
 d -> n -> insert Partition GUID code (Linux LVM) -> x -> c -> insert "Partition unique GUID"
-
 partprobe
+```
 ### expand LVM PV
+```
 pvresize /dev/sdX
+```
