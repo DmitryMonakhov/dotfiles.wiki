@@ -8,9 +8,9 @@ mkfs.ext4 /dev/mapper/LV_NAME
 ### reduce LV
 ```
 umount /opt
-lvreduce -L 1G -r /dev/mapper/39--VS--ISMGDAPP01--vg-opt
+lvreduce -L 1G -r /dev/mapper/X--vg-opt
 ```
-### rename VolumeGroup
+### rename VG
 ```
 vgrename actualName NewName
 Edit sed -i /etc/fstab and change all the entries with the new name If root LVM changed then:
