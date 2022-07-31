@@ -4,6 +4,7 @@
 ```
 lvcreate -n LV_NAME -l 100 %FREE VG_NAME
 mkfs.ext4 /dev/mapper/LV_NAME
+resize2fs /dev/mapper/LV_NAME
 ```
 ### reduce LV
 ```
