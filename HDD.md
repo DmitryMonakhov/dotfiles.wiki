@@ -15,9 +15,12 @@ resize2fs /dev/mapper/LV_NAME
 ### rename VG
 ```
 vgrename actualName NewName
-Edit sed -i /etc/fstab and change all the entries with the new name If root LVM changed then:
-Edit sed -i /etc/initramfs-tools/conf.d/resume and replace the old name with the new one
-Edit sed -i /boot/grub/grub.cfg and replace the old name with the new one
+Edit /etc/fstab and replace the old name with the new one
+Edit /etc/initramfs-tools/conf.d/resume and replace the old name with the new one
+Edit /boot/grub/grub.cfg and replace the old name with the new one
+files=(/etc/fstab /etc/initramfs-tools/conf.d/resume /boot/grub/grub.cfg)
+new_lv_name=(hostname -s) | sed "s/-/--/g"
+for i in $files; do sed -i "s/CHANGE--HOSTNAME/$new+lv_name/g"; done
 ```
 ### rebuild an initramfs
 ```
