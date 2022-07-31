@@ -39,7 +39,7 @@ n -> p -> 1
 t -> 8e -> w
 vgextend VG_NAME /dev/sdX1
 ```
-##### expand curent hdd without rebooting
+#### expand curent hdd without rebooting
 ```
 ls -l /sys/class/scsi_device/
 echo 1 > /sys/class/scsi_device/0\:0\:0\:0/device/rescan
