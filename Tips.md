@@ -1,4 +1,4 @@
-### Add source at /etc/apt/sources.list
+## Add source at /etc/apt/sources.list
 ```
 deb https://nginx.org/packages/debian/ stretch nginx
 deb-src https://nginx.org/packages/debian/ stretch nginx
@@ -7,7 +7,7 @@ deb https://download.astralinux.ru/astra/stable/orel/repository/ orel main contr
 deb http://mirror.yandex.ru/astra/stable/orel/repository/ orel main contrib non-free
 deb https://mirror.yandex.ru/debian/ stretch main contrib non-free
 ```
-### GPG keys install
+## GPG keys install
 ```sh
 sudo apt install debian-archive-keyring debian-keyring dirmngr dbus ntp open-vm-tools -y
 sudo wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
